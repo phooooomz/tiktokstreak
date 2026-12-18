@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+
+/* Colors are CSS variables so light and dark mode switch in one place. */
+:root {
+  --paper: #f6f3ec;
+  --surface: #fffdf8;
+  --ink: #16140f;
+  --mute: #6e675c;
+  --line: #ddd6c8;
+  --action: #c93411;
+  --action-ink: #ffffff;
+  --moss: #2e7d5b;
+  --ember-soft: #fde3d6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121110;
+    --surface: #1a1816;
+    --ink: #f3efe7;
+    --mute: #a39b8b;
+    --line: #2e2a24;
+    --action: #ff6b3d;
+    --action-ink: #1a0d08;
+    --moss: #5fbf90;
+    --ember-soft: #3a1b12;
+  }
+}
+
+@theme {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-action: var(--action);
+  --color-action-ink: var(--action-ink);
+  --color-moss: var(--moss);
+  --color-ember-soft: var(--ember-soft);
+
+  --font-sans: 'Kanit', 'Sarabun', system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  /* Thai script needs more line height than Latin to keep tone marks clear. */
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Streak bars rise in once on load, staggered by --i. */
+@keyframes rise {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.rise {
+  transform-origin: bottom;
+  animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { animation: none; }
+}
+
+/* Thin horizontal rail for screenshots. */
+.scroll-rail {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
