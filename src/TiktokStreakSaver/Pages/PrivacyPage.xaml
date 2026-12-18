@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TiktokStreakSaver.Pages.PrivacyPage"
+             Title="นโยบายความเป็นส่วนตัว"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{AppThemeBinding Light={StaticResource PageBackgroundLight}, Dark={StaticResource OffBlack}}">
+
+    <Grid RowDefinitions="*, Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <VerticalStackLayout Spacing="4" Margin="0,8,0,0">
+                    <Label Text="นโยบายความเป็นส่วนตัว" Style="{StaticResource PageTitleLabel}" HorizontalOptions="Start"/>
+                    <Label Text="แอปนี้จัดการข้อมูลอย่างไร และไม่ทำอะไรบ้าง"
+                           Style="{StaticResource ControlSubLabel}"/>
+                    <Label Text="มีผลตั้งแต่: 19 ธันวาคม 2026"
+                           Style="{StaticResource DataLabel}"/>
+                </VerticalStackLayout>
+
+                <Border Style="{StaticResource SectionCard}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="สรุปสั้น ๆ" Style="{StaticResource SectionLabel}"/>
+                        <Label Text="แอปไม่เก็บ ไม่ส่ง ไม่ขาย และไม่แบ่งปันข้อมูลส่วนตัวของคุณ ไม่มีระบบวิเคราะห์การใช้งาน ไม่มีโฆษณา ไม่มีเครื่องมือติดตามจากบุคคลที่สาม และไม่มีเซิร์ฟเวอร์ของผู้พัฒนาที่รับข้อมูลเกี่ยวกับคุณหรือการใช้งานของคุณ ทุกอย่างที่คุณตั้งค่าจะอยู่บนอุปกรณ์ของคุณ"
+                               Style="{StaticResource ValueLabel}"
+                               LineBreakMode="WordWrap"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource SectionCard}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="ข้อมูลที่แอปเก็บไว้บนอุปกรณ์" Style="{StaticResource SectionLabel}"/>
+                        <Label Text="ข้อมูลต่อไปนี้บันทึกไว้บนอุปกรณ์ของคุณด้วยที่เก็บค่าตั้งค่าของ Android และที่เก็บคุกกี้ของ WebView ข้อมูลจะไม่ออกจากอุปกรณ์ เว้นแต่คุณจะสำรองหรือส่งออกเอง"
+                               Style="{StaticResource ValueLabel}"
+                               LineBreakMode="WordWrap"/>
+                        <Label Text="• การเชื่อมต่อ TikTok: คุกกี้และ user-agent ที่ได้ตอนเข้าสู่ระบบ เพื่อให้การส่งสตรีคทำงานเบื้องหลังได้โดยไม่ต้องเข้าสู่ระบบใหม่"
+                               Style="{StaticResource DataLabel}" LineBreakMode="WordWrap"/>
+                        <Label Text="• ชื่อที่แสดงและรูปโปรไฟล์ของบัญชี TikTok: อ่านจากบัญชี TikTok ที่เชื่อมไว้ เพื่อแสดงในแอป คุณแก้ไขค่าเหล่านี้ในแอปไม่ได้"
+                               Style="{StaticResource DataLabel}" LineBreakMode="WordWrap"/>
+                        <Label Text="• รายชื่อเพื่อนและกลุ่มที่คุณเพิ่ม: ชื่อผู้ใช้ TikTok ชื่อที่แสดง ชื่อกลุ่ม สถานะเปิดหรือปิด และตัวนับ (เวลาที่ส่งครั้งล่าสุด จำนวนที่สำเร็จหรือล้มเหลว)"
+                               Style="{StaticResource DataLabel}" LineBreakMode="WordWrap"/>
+                        <Label Text="• ข้อความสตรีคที่คุณพิมพ์และการตั้งค่าการสุ่มข้อความ"
+                               Style="{StaticResource DataLabel}" LineBreakMode="WordWrap"/>
+                        <Label Text="• การตั้งเวลาการส่ง: ช่วงเวลาหรือเวลาคงที่ทุกวัน จำนวนการลองใหม่ของวัน และการตั้งค่าอื่น ๆ ของแอป"
+                               Style="{StaticResource DataLabel}" LineBreakMode="WordWrap"/>
+                        <Label Text="• ประวัติการทำงาน: ผลการส่งของแต่ละรอบ เก็บไว้สูงสุด 50 รอบล่าสุด"
+                               Style="{StaticResource DataLabel}" LineBreakMode="WordWrap"/>
+                        <Label Text="คุณลบข้อมูลทั้งหมดได้ตลอดเวลาโดยกดปุ่ม &quot;ออกจากระบบและล้างข้อมูล&quot; ในหน้าบัญชี หรือไปที่การตั้งค่าของ Android แล้วเลือก แอป → Streak Saver → พื้นที่เก็บข้อมูล → ล้างข้อมูล หรือถอนการติดตั้งแอป"
+                               Style="{StaticResource ValueLabel}"
+                               LineBreakMode="WordWrap"
+                               Margin="0,4,0,0"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource SectionCard}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="การเชื่อมต่อกับเครือข่าย" Style="{StaticResource SectionLabel}"/>
+                        <Label Text="แอปเชื่อมต่อโดยตรงกับบริการต่อไปนี้จากอุปกรณ์ของคุณ ผู้พัฒนาไม่มีเซิร์ฟเวอร์กลางและไม่เห็นการเชื่อมต่อเหล่านี้"
+                               Style="{StaticResource ValueLabel}"
+                               LineBreakMode="WordWrap"/>
+                        <Label Text="1. TikTok (tiktok.com และโดเมนย่อย)" Style="{StaticResource ControlTitleLabel}"/>
+                        <Label Text="ใช้เมื่อคุณเข้าสู่ระบบ เมื่ออ่านรายการแชต และเมื่อเริ่มการส่งตามเวลา แอปเปิด TikTok ใน WebView ของ Android และใช้คุกกี้ของคุณเพื่อส่งข้อความที่คุณตั้งไว้ นโยบายความเป็นส่วนตัวของ TikTok มีผลกับสิ่งที่เกิดขึ้นภายใน WebView"
+                               Style="{StaticResource DataLabel}" LineBreakMode="WordWrap"/>
+                        <Label Text="2. GitHub (api.github.com, github.com และลิงก์ไฟล์ของรุ่นที่เผยแพร่)" Style="{StaticResource ControlTitleLabel}"/>
+                        <Label Text="ใช้สำหรับปุ่มตรวจสอบอัปเดต แอปเรียกข้อมูลรุ่นที่เผยแพร่ของโปรเจกต์และดาวน์โหลดไฟล์ APK โดยส่งเฉพาะ User-Agent และไม่มีบัญชี ข้อมูลอุปกรณ์ หรือรหัสระบุตัวตนส่วนบุคคล"
+                               Style="{StaticResource DataLabel}" LineBreakMode="WordWrap"/>
+                        <Label Text="นอกจากนี้ไม่มีการเชื่อมต่อไปยังระบบวิเคราะห์การใช้งาน ระบบรายงานข้อผิดพลาด หรือระบบโฆษณา"
+                               Style="{StaticResource DataLabel}" LineBreakMode="WordWrap"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource SectionCard}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="สิทธิ์ที่แอปขอและเหตุผล" Style="{StaticResource SectionLabel}"/>
+                        <Label Text="อินเทอร์เน็ต และสถานะเครือข่าย: เชื่อมต่อ TikTok เพื่อส่งสตรีค และ GitHub เพื่อตรวจสอบอัปเดต ตรวจว่ามี Wi-Fi หรือมือถือก่อนเริ่มงาน"
+                               Style="{StaticResource DataLabel}" LineBreakMode="WordWrap"/>
+                        <Label Text="บริการเบื้องหลังและการปลุกพร้อมกัน: ให้บริการส่งสตรีคทำงานต่อในขณะที่ส่งอยู่ ตั้งการปลุกตามเวลาที่กำหนด และตั้งงานใหม่หลังเครื่องรีสตาร์ต"
+                               Style="{StaticResource DataLabel}" LineBreakMode="WordWrap"/>
+                        <Label Text="ยกเว้นการประหยัดแบตเตอรี่: ขอให้ Android ไม่ปิดแอปเบื้องหลัง เพื่อให้การส่งตามเวลาทำงานได้ตรงเวลา"
+                               Style="{StaticResource DataLabel}" LineBreakMode="WordWrap"/>
+                        <Label Text="การแจ้งเตือน: แสดงความคืบหน้าและผลการส่ง"
+                               Style="{StaticResource DataLabel}" LineBreakMode="WordWrap"/>
+                        <Label Text="การติดตั้งแพ็กเกจ: ติดตั้งไฟล์ APK ที่ดาวน์โหลดจากรุ่นที่เผยแพร่บน GitHub เมื่อคุณกดอัปเดต"
+                               Style="{StaticResource DataLabel}" LineBreakMode="WordWrap"/>
+                        <Label Text="แอปใช้สิทธิ์เหล่านี้เฉพาะตามวัตถุประสงค์ที่ระบุไว้ข้างต้นเท่านั้น"
+                               Style="{StaticResource ValueLabel}" LineBreakMode="WordWrap" Margin="0,4,0,0"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource SectionCard}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="อายุขั้นต่ำ" Style="{StaticResource SectionLabel}"/>
+                        <Label Text="แอปนี้ไม่ได้ออกแบบให้ใช้งานโดยผู้ที่อายุต่ำกว่า 13 ปี หรืออายุขั้นต่ำที่ TikTok กำหนดในประเทศของคุณ"
+                               Style="{StaticResource ValueLabel}" LineBreakMode="WordWrap"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource SectionCard}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="ความปลอดภัย" Style="{StaticResource SectionLabel}"/>
+                        <Label Text="ข้อมูลในเครื่องเก็บอยู่ในพื้นที่ส่วนตัวของแอป ซึ่งได้รับการป้องกันโดยกลไกแยกแอปของ Android ข้อมูลไม่ถูกส่งไปยังเซิร์ฟเวอร์ของผู้พัฒนา จึงไม่มีความเสี่ยงด้านข้อมูลรั่วไหลจากฝั่งผู้พัฒนา อย่างไรก็ตาม คุกกี้เข้าสู่ระบบเทียบเท่ากับการเข้าบัญชีของคุณ ดังนั้นอย่าส่งต่อหรือแชร์ไฟล์สำรองของแอปให้ผู้อื่น"
+                               Style="{StaticResource ValueLabel}" LineBreakMode="WordWrap"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource SectionCard}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="การเปลี่ยนแปลงนโยบาย" Style="{StaticResource SectionLabel}"/>
+                        <Label Text="เมื่อมีการแก้ไขนโยบาย ข้อความจะถูกอัปเดตในไฟล์ PRIVACY.md ของโปรเจกต์และในหน้านี้ในรุ่นถัดไปของแอป วันที่มีผลด้านบนจะเปลี่ยนทุกครั้งที่ข้อความมีการแก้ไข"
+                               Style="{StaticResource ValueLabel}" LineBreakMode="WordWrap"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource SectionCard}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="ติดต่อ" Style="{StaticResource SectionLabel}"/>
+                        <Label Text="แอปนี้พัฒนาบน GitHub หากต้องการแจ้งข้อกังวลด้านความเป็นส่วนตัว เปิดปัญหาได้ที่หน้า GitHub Issues ของโปรเจกต์"
+                               Style="{StaticResource ValueLabel}" LineBreakMode="WordWrap"/>
+                        <Button Text="แจ้งปัญหาบน GitHub"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray800}}"
+                                TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}"
+                                CornerRadius="14"
+                                HeightRequest="44"
+                                Clicked="OnContactGitHubClicked"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <BoxView HeightRequest="80" BackgroundColor="Transparent"/>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border Grid.Row="1" Style="{StaticResource BottomActionBorder}">
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+                <Button Text="กลับ"
+                        Style="{StaticResource TextButton}"
+                        HeightRequest="44"
+                        Clicked="OnBackClicked"/>
+                <Button Grid.Column="1"
+                        Text="ดูบน GitHub"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                        TextColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource PrimaryDarkText}}"
+                        FontFamily="KanitSemiBold"
+                        CornerRadius="14"
+                        HeightRequest="44"
+                        Clicked="OnViewOnGitHubClicked"/>
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TiktokStreakSaver.AboutPopupPage"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{AppThemeBinding Light={StaticResource PageBackgroundLight}, Dark={StaticResource OffBlack}}">
+
+    <Grid RowDefinitions="*, Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <VerticalStackLayout Spacing="4" Margin="0,8,0,0">
+                    <Label x:Name="HeaderTitle"
+                           Style="{StaticResource PageTitleLabel}"
+                           HorizontalOptions="Start"/>
+                    <Label x:Name="VersionLabel"
+                           Style="{StaticResource DataLabel}"/>
+                </VerticalStackLayout>
+
+                <Border Style="{StaticResource SectionCard}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="เกี่ยวกับ" Style="{StaticResource SectionLabel}"/>
+                        <Label Text="Streak Saver ช่วยส่งข้อความสตรีคตามเวลาที่คุณเลือก เพื่อไม่ให้สตรีค TikTok ของคุณหมดอายุ แอปทำงานบนเครื่องของคุณและใช้การเข้าสู่ระบบ TikTok ของคุณเอง"
+                               Style="{StaticResource ValueLabel}"
+                               LineBreakMode="WordWrap"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource SectionCard}">
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="ผู้มีส่วนร่วม" Style="{StaticResource SectionLabel}"/>
+
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="โปรเจกต์ต้นฉบับ" Style="{StaticResource DataLabel}"/>
+                            <Label Text="Streak Saver by Jon2G" Style="{StaticResource ValueLabel}"/>
+                            <Label Text="github.com/Jon2G/TiktokStreakSaver" Style="{StaticResource DataLabel}"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="โปรเจกต์ที่ปรับแต่ง" Style="{StaticResource DataLabel}"/>
+                            <Label Text="phooooomz" Style="{StaticResource ValueLabel}"/>
+                            <Label Text="github.com/phooooomz/tiktokstreak" Style="{StaticResource DataLabel}"/>
+                        </VerticalStackLayout>
+
+                        <Label Text="ขอบคุณ eulfn (streak-tiktok fork, โปรเจกต์ Feener) และ RusdiEneri สำหรับการแก้ไขความเสถียรและการเข้าสู่ระบบ รวมถึงผู้ร่วมพัฒนาทุกท่าน"
+                               Style="{StaticResource ValueLabel}"
+                               LineBreakMode="WordWrap"/>
+
+                        <Button Text="เปิดลิงก์โปรเจกต์ต้นฉบับ"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray800}}"
+                                TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}"
+                                CornerRadius="14"
+                                HeightRequest="44"
+                                Clicked="OnOpenOriginalClicked"/>
+                        <Button Text="เปิดลิงก์โปรเจกต์ที่ปรับแต่ง"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray800}}"
+                                TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}"
+                                CornerRadius="14"
+                                HeightRequest="44"
+                                Clicked="OnOpenRebuildClicked"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource SectionCard}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="ลิขสิทธิ์" Style="{StaticResource SectionLabel}"/>
+                        <Label Text="เผยแพร่ภายใต้สัญญาอนุญาต MIT ลิขสิทธิ์ต้นฉบับ (c) 2024 jon2g ดูข้อความฉบับเต็มในไฟล์ LICENSE ของโปรเจกต์"
+                               Style="{StaticResource ValueLabel}"
+                               LineBreakMode="WordWrap"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource SectionCard}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="ข้อจำกัดความรับผิดชอบ" Style="{StaticResource SectionLabel}"/>
+                        <Label Text="Streak Saver เป็นเครื่องมือโอเพนซอร์สที่ไม่เป็นทางการ ไม่มีความเกี่ยวข้อง ไม่ได้รับการรับรอง และไม่ได้รับการสนับสนุนจาก TikTok Inc."
+                               Style="{StaticResource ValueLabel}"
+                               LineBreakMode="WordWrap"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <BoxView HeightRequest="8" BackgroundColor="Transparent"/>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border Grid.Row="1" Style="{StaticResource BottomActionBorder}">
+            <Button Text="ปิด"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                    TextColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource PrimaryDarkText}}"
+                    FontFamily="KanitSemiBold"
+                    CornerRadius="14"
+                    HeightRequest="48"
+                    Clicked="OnCloseClicked"/>
+        </Border>
+    </Grid>
+</ContentPage>

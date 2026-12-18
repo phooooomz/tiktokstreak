@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TiktokStreakSaver.Pages.ChatScanPage"
+             Title="ดึงจากรายการแชต"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{AppThemeBinding Light={StaticResource PageBackgroundLight}, Dark={StaticResource OffBlack}}">
+
+    <Grid RowDefinitions="Auto, Auto, Auto, *, Auto">
+
+        <!-- Hidden WebView (1x1) that loads the TikTok messages page with the saved login -->
+        <WebView x:Name="ScanWebView"
+                 Grid.Row="0"
+                 WidthRequest="1"
+                 HeightRequest="1"
+                 HorizontalOptions="Start"
+                 VerticalOptions="Start"
+                 Opacity="0"
+                 Navigated="OnScanWebViewNavigated"/>
+
+        <VerticalStackLayout Grid.Row="0" Padding="20,16,20,0" Spacing="4">
+            <Label Text="ดึงจากรายการแชต" Style="{StaticResource PageTitleLabel}"/>
+            <Label Text="เลือกผู้ใช้หรือกลุ่มที่ต้องการ แล้วกดเพิ่ม จะไม่มีการส่งข้อความตอนนี้"
+                   Style="{StaticResource DataLabel}"
+                   LineBreakMode="WordWrap"/>
+        </VerticalStackLayout>
+
+        <Label x:Name="StatusLabel"
+               Grid.Row="1"
+               Text="กำลังโหลดรายการแชต..."
+               Padding="20,12,20,4"
+               FontFamily="KanitSemiBold"
+               FontSize="13"
+               TextColor="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource White}}"/>
+
+        <Button Grid.Row="2"
+                Text="สแกนอีกครั้ง"
+                Style="{StaticResource TextButton}"
+                HorizontalOptions="End"
+                Margin="0,0,16,0"
+                Clicked="OnRescanClicked"/>
+
+        <CollectionView x:Name="ChatList"
+                        Grid.Row="3"
+                        SelectionMode="None"
+                        Margin="20,4,20,8">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="0,10" ColumnDefinitions="Auto, *" ColumnSpacing="14">
+                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" VerticalOptions="Center"/>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label Text="{Binding Name}"
+                                   Style="{StaticResource ControlTitleLabel}"
+                                   LineBreakMode="TailTruncation"/>
+                            <Label Text="{Binding TypeLabel}"
+                                   Style="{StaticResource DataLabel}"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Border Grid.Row="4" Style="{StaticResource BottomActionBorder}">
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+                <Button Text="ยกเลิก"
+                        Style="{StaticResource TextButton}"
+                        HeightRequest="44"
+                        Clicked="OnCancelClicked"/>
+                <Button Grid.Column="1"
+                        Text="เพิ่มที่เลือก"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                        TextColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource PrimaryDarkText}}"
+                        FontFamily="KanitSemiBold"
+                        CornerRadius="14"
+                        HeightRequest="44"
+                        Clicked="OnAddSelectedClicked"/>
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

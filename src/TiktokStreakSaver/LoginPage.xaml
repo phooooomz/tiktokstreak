@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TiktokStreakSaver.LoginPage"
+             Title="เข้าสู่ระบบ TikTok"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{AppThemeBinding Light={StaticResource PageBackgroundLight}, Dark={StaticResource OffBlack}}">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+
+        <Border Grid.Row="0"
+                BackgroundColor="{AppThemeBinding Light={StaticResource CardBackgroundLight}, Dark={StaticResource CardBackgroundDark}}"
+                Stroke="Transparent"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 0,0,20,20"
+                Padding="20">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="เข้าสู่ระบบ TikTok"
+                       TextColor="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource White}}"
+                       FontFamily="KanitSemiBold"
+                       FontSize="20"/>
+                <Label Text="เข้าสู่ระบบบัญชี TikTok ของคุณ ระบบจะบันทึกการเชื่อมต่อไว้สำหรับการส่งข้อความเบื้องหลัง"
+                       TextColor="{AppThemeBinding Light={StaticResource Gray400}, Dark={StaticResource Gray400}}"
+                       FontSize="13"
+                       LineBreakMode="WordWrap"/>
+                <Label x:Name="StepsLabel"
+                       Text="ขั้นตอน: 1) กรอกชื่อผู้ใช้และรหัสผ่านในหน้าของ TikTok ด้านล่าง  2) ทำตามขั้นตอนยืนยันตัวตนถ้ามีการขอ  3) รอสักครู่ แอปจะกลับหน้าบัญชีเองเมื่อเข้าสู่ระบบสำเร็จ"
+                       TextColor="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource Gray200}}"
+                       FontSize="13"
+                       Margin="0,8,0,0"
+                       LineBreakMode="WordWrap"/>
+                <HorizontalStackLayout Spacing="8" Margin="0,4,0,0">
+                    <ActivityIndicator x:Name="StatusSpinner"
+                                       IsRunning="True"
+                                       Color="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}"
+                                       HeightRequest="16"
+                                       WidthRequest="16"/>
+                    <Label x:Name="StatusLabel"
+                           Text="กำลังรอการเข้าสู่ระบบ..."
+                           TextColor="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource White}}"
+                           FontFamily="KanitSemiBold"
+                           FontSize="13"
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+
+        <WebView x:Name="TikTokWebView"
+                 Grid.Row="1"
+                 Navigating="OnWebViewNavigating"
+                 Navigated="OnWebViewNavigated"/>
+
+        <Grid x:Name="LoadingOverlay"
+              Grid.Row="1"
+              IsVisible="True"
+              BackgroundColor="{AppThemeBinding Light={StaticResource OverlayLight}, Dark={StaticResource OverlayDark}}">
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="16">
+                <ActivityIndicator IsRunning="True"
+                                   Color="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}"
+                                   HeightRequest="48"
+                                   WidthRequest="48"/>
+                <Label Text="กำลังโหลด TikTok..."
+                       TextColor="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource Gray200}}"
+                       FontSize="13"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+
+        <Border Grid.Row="2" Style="{StaticResource BottomActionBorder}">
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+                <Button Text="ย้อนกลับ"
+                        Style="{StaticResource TextButton}"
+                        HeightRequest="44"
+                        Clicked="OnBackClicked"/>
+                <Button Grid.Column="1"
+                        Text="โหลดใหม่"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                        TextColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource PrimaryDarkText}}"
+                        FontFamily="KanitSemiBold"
+                        CornerRadius="14"
+                        HeightRequest="44"
+                        Clicked="OnRefreshClicked"/>
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,190 @@
+name: Android Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version number (e.g., 2.3.1)'
+        required: true
+        default: '1.0.0'
+
+env:
+  DOTNET_VERSION: '9.0.203'
+  PROJECT_PATH: 'src/TiktokStreakSaver/TiktokStreakSaver.csproj'
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Get version
+        id: get_version
+        shell: pwsh
+        run: |
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $version = "${{ github.event.inputs.version }}".TrimStart('v')
+          } else {
+            $version = "${{ github.ref_name }}".TrimStart('v')
+          }
+          echo "VERSION=$version" >> $env:GITHUB_OUTPUT
+          echo "TAG=v$version" >> $env:GITHUB_OUTPUT
+
+      - name: Decode keystore
+        shell: pwsh
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          SIGNING_PASSWORD: ${{ secrets.ANDROID_SIGNING_PASSWORD }}
+        run: |
+          if ([string]::IsNullOrEmpty($env:KEYSTORE_BASE64)) {
+            Write-Error "ANDROID_KEYSTORE_BASE64 secret is not set."
+            exit 1
+          }
+          if ([string]::IsNullOrEmpty($env:SIGNING_PASSWORD)) {
+            Write-Error "ANDROID_SIGNING_PASSWORD secret is not set."
+            exit 1
+          }
+          $keystoreBytes = [Convert]::FromBase64String($env:KEYSTORE_BASE64)
+          [IO.File]::WriteAllBytes("src/TiktokStreakSaver/streaksaver.keystore", $keystoreBytes)
+          Write-Host "Keystore written ($($keystoreBytes.Length) bytes)"
+
+      - name: Apply CI SDK pin
+        run: cp global.ci.json global.json
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+          global-json-file: global.json
+
+      - name: Setup Java JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'microsoft'
+          java-version: '17'
+
+      - name: Restore MAUI Android workload
+        run: dotnet workload restore ${{ env.PROJECT_PATH }}
+
+      - name: Restore dependencies
+        run: dotnet restore ${{ env.PROJECT_PATH }}
+
+      - name: Build unsigned APK
+        shell: pwsh
+        run: |
+          $ver = "${{ steps.get_version.outputs.VERSION }}"
+          $parts = $ver -split '\.'
+          $vc = [int]$parts[0] * 10000 + [int]$parts[1] * 100 + [int]$parts[2]
+          Write-Host "Building ApplicationVersion=$vc ApplicationDisplayVersion=$ver"
+          dotnet publish "${{ env.PROJECT_PATH }}" -f net9.0-android -c Release -o ./artifacts `
+            -p:AndroidKeyStore=false `
+            -p:ApplicationVersion=$vc -p:ApplicationDisplayVersion=$ver
+
+      - name: Sign APK with apksigner
+        shell: pwsh
+        env:
+          ANDROID_SIGNING_PASSWORD: ${{ secrets.ANDROID_SIGNING_PASSWORD }}
+        run: |
+          $unsigned = Get-ChildItem -Path ./artifacts -Filter "*.apk" | Select-Object -First 1
+          if (-not $unsigned) { Write-Error "No unsigned APK produced."; exit 1 }
+
+          $searchRoots = @($env:ANDROID_HOME, $env:ANDROID_SDK_ROOT, "C:\Program Files (x86)\Android\android-sdk") |
+            Where-Object { $_ -and (Test-Path $_) } | Select-Object -Unique
+          $apksigner = $null
+          foreach ($root in $searchRoots) {
+            $apksigner = Get-ChildItem -Path (Join-Path $root "build-tools") -Recurse -Filter "apksigner.jar" -ErrorAction SilentlyContinue |
+              Sort-Object FullName -Descending | Select-Object -First 1
+            if ($apksigner) { break }
+          }
+          if (-not $apksigner) { Write-Error "apksigner.jar not found under: $($searchRoots -join ', ')"; exit 1 }
+          Write-Host "Using $($apksigner.FullName)"
+
+          $ks = "src/TiktokStreakSaver/streaksaver.keystore"
+          # Read the real key alias from the keystore (csproj assumed "streaksaver", which is not the alias in the file).
+          $listing = & keytool -list -keystore $ks -storepass:env ANDROID_SIGNING_PASSWORD 2>&1
+          if ($LASTEXITCODE -ne 0) { Write-Error "keytool could not open keystore: $listing"; exit 1 }
+          $keyLine = $listing | Where-Object { $_ -match 'PrivateKeyEntry' } | Select-Object -First 1
+          if (-not $keyLine) { Write-Error "No PrivateKeyEntry found in keystore."; exit 1 }
+          $alias = ($keyLine -split ',')[0].Trim()
+          Write-Host "Keystore alias: $alias"
+
+          $signed = Join-Path $unsigned.DirectoryName ("app-Signed.apk")
+          & java -jar $apksigner.FullName sign `
+            --ks $ks `
+            --ks-key-alias $alias `
+            --ks-pass env:ANDROID_SIGNING_PASSWORD `
+            --key-pass env:ANDROID_SIGNING_PASSWORD `
+            --out $signed $unsigned.FullName
+          if ($LASTEXITCODE -ne 0) { Write-Error "apksigner failed with exit code $LASTEXITCODE"; exit 1 }
+
+          Remove-Item $unsigned.FullName -Force
+          & java -jar $apksigner.FullName verify --print-certs $signed
+          if ($LASTEXITCODE -ne 0) { Write-Error "APK signature verification failed."; exit 1 }
+
+      - name: Rename APK
+        id: rename_apk
+        shell: pwsh
+        run: |
+          $newName = "StreakSaver-v${{ steps.get_version.outputs.VERSION }}.apk"
+          $apk = Get-ChildItem -Path ./artifacts -Filter "*-Signed.apk" | Select-Object -First 1
+          if (-not $apk) {
+            $apk = Get-ChildItem -Path ./artifacts -Filter "*.apk" | Select-Object -First 1
+          }
+          if (-not $apk) {
+            Write-Error "No APK was produced in ./artifacts."
+            exit 1
+          }
+          Rename-Item -Path $apk.FullName -NewName $newName
+          # Stable copy so https://github.com/<owner>/<repo>/releases/latest/download/StreakSaver.apk always works.
+          Copy-Item -Path "./artifacts/$newName" -Destination "./artifacts/StreakSaver.apk" -Force
+          Get-ChildItem -Path ./artifacts -Filter "*.apk" |
+            Where-Object { $_.Name -ne $newName -and $_.Name -ne "StreakSaver.apk" } |
+            Remove-Item -Force
+          Get-ChildItem -Path ./artifacts -Filter "*.apk" | ForEach-Object { Write-Host "Ready: $($_.Name)" }
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: ./artifacts/*.apk
+          retention-days: 30
+
+      - name: Prepare release notes
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.get_version.outputs.VERSION }}
+        run: |
+          $text = Get-Content CHANGELOG.md -Raw
+          $pattern = '(?ms)^## \[' + [regex]::Escape($env:VERSION) + '\][^\n]*\n.*?(?=^## \[|\z)'
+          $match = [regex]::Match($text, $pattern)
+          if ($match.Success) {
+            $notes = $match.Value.TrimEnd()
+          } else {
+            $notes = "Streak Saver v$($env:VERSION)"
+          }
+          Set-Content -Path release-notes.md -Value $notes -Encoding utf8
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.get_version.outputs.TAG }}
+          target_commitish: ${{ github.sha }}
+          name: Streak Saver v${{ steps.get_version.outputs.VERSION }}
+          body_path: release-notes.md
+          files: |
+            ./artifacts/StreakSaver-v${{ steps.get_version.outputs.VERSION }}.apk
+            ./artifacts/StreakSaver.apk
+          draft: false
+          prerelease: false
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
